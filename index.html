@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кораблики — пошаговая морская стратегия</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>⛵</text></svg>" />
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene"></canvas>
+    <div id="hud">
+      <div id="turn-panel" class="panel">
+        <div id="turn-label"></div>
+        <div id="wind-label"></div>
+      </div>
+      <div id="ship-panel" class="panel hidden">
+        <div id="ship-name"></div>
+        <div id="ship-stats"></div>
+        <div class="btn-row">
+          <button id="btn-fire">Огонь</button>
+          <button id="btn-salvo">Залп</button>
+          <button id="btn-repair">Починка</button>
+          <button id="btn-port-move">В порту</button>
+        </div>
+        <div id="salvo-list" class="hidden">
+          <div>Залп из: <span id="salvo-count">0</span> выстр.</div>
+          <button id="btn-salvo-cancel">Отмена залпа</button>
+        </div>
+      </div>
+      <div id="wheel-panel" class="panel">
+        <canvas id="wheel" width="170" height="170"></canvas>
+        <div class="btn-row">
+          <button id="btn-spin">Раскрутить вертушку</button>
+          <button id="btn-end-turn" disabled="true">Передать ход</button>
+        </div>
+      </div>
+      <div id="log-panel" class="panel">
+        <div id="log"></div>
+      </div>
+      <div id="compass">
+        <div id="compass-rose">
+          <span class="cN">С</span>
+          <span class="cE">В</span>
+          <span class="cS">Ю</span>
+          <span class="cW">З</span>
+          <div class="cArrow"></div>
+        </div>
+      </div>
+    </div>
+    <div id="banner" class="hidden"></div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

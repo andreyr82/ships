@@ -1,0 +1,127 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body, #app { width: 100%; height: 100%; overflow: hidden; }
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #0a1628;
+  color: #dfe9f5;
+  user-select: none;
+}
+
+#scene { position: absolute; inset: 0; display: block; }
+
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.panel {
+  position: absolute;
+  background: rgba(10, 22, 40, 0.88);
+  border: 1px solid #2c4a72;
+  border-radius: 8px;
+  padding: 10px 12px;
+  pointer-events: auto;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+#turn-panel { top: 12px; left: 12px; min-width: 220px; }
+#turn-label { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+#wind-label { font-size: 13px; color: #9fc2e8; }
+
+#ship-panel { bottom: 12px; left: 12px; width: 280px; }
+#ship-name { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+#ship-stats { font-size: 13px; line-height: 1.5; color: #bcd3ec; }
+
+.btn-row { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+
+button {
+  background: #1d3a5f;
+  color: #dfe9f5;
+  border: 1px solid #3d6494;
+  border-radius: 5px;
+  padding: 5px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #2a5387; }
+button:disabled { opacity: 0.45; cursor: default; }
+button.active { background: #7a4a1d; border-color: #b0762f; }
+
+#wheel-panel { right: 12px; bottom: 12px; text-align: center; }
+#wheel { display: block; margin: 0 auto; cursor: pointer; }
+
+#salvo-list { margin-top: 8px; font-size: 13px; }
+
+#log-panel {
+  top: 12px; right: 12px;
+  width: 320px; max-height: 45vh;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+#log { overflow-y: auto; font-size: 12px; line-height: 1.5; color: #b9cfe6; }
+#log .entry { padding: 1px 0; border-bottom: 1px solid rgba(60, 90, 130, 0.25); }
+#log .entry.important { color: #ffd98a; }
+#log .entry.bad { color: #ff9d9d; }
+#log .entry.good { color: #a7e8a7; }
+
+#banner {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 42px;
+  font-weight: 800;
+  padding: 24px 48px;
+  background: rgba(10, 22, 40, 0.92);
+  border: 2px solid #d4af37;
+  border-radius: 12px;
+  pointer-events: auto;
+  text-align: center;
+}
+
+/* Розa ветров — виджет, вращающийся синхронно с картой. */
+#compass {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: rgba(10, 22, 40, 0.88);
+  border: 2px solid #2c4a72;
+  pointer-events: auto;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+#compass-rose {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+#compass-rose span {
+  position: absolute;
+  font-size: 13px;
+  font-weight: 700;
+  color: #9fc2e8;
+}
+#compass-rose .cN { top: 4px; left: 50%; transform: translateX(-50%); color: #ffd94a; }
+#compass-rose .cS { bottom: 4px; left: 50%; transform: translateX(-50%); }
+#compass-rose .cW { left: 7px; top: 50%; transform: translateY(-50%); }
+#compass-rose .cE { right: 7px; top: 50%; transform: translateY(-50%); }
+
+#compass-rose .cArrow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 26px;
+  background: linear-gradient(to top, #9fc2e8 60%, #ff5b4a 60%);
+  transform: translate(-50%, -50%);
+}
+
+.hidden { display: none !important; }
